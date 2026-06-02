@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Citas</title>
+    
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #a49bb1; 
+            margin: 0; 
+            font-family: "Times New Roman", Times, serif, sans-serif;
+        }
+        header {
+            background-color: #C0C0C0; 
+            display: flex; 
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            font-family: "Times New Roman", Times, serif, sans-serif;
+        }
+        h1 {
+            color: rgb(0, 0, 0); 
+            font-size: 60px; 
+            margin: 0; 
+            font-family: "Times New Roman", Times, serif, sans-serif;
+        }
+        .clasenav {
+            color: SlateBlue; 
+            text-align: center; 
+            margin-top: 0; 
+            background-color: #b0b0b0;
+            padding: 10px 0;
+            border-style: double;
+            font-family: "Times New Roman", Times, serif, sans-serif;
+        } 
+        .clasenav a {
+            color: SlateBlue; 
+            text-decoration: none; 
+            margin: 0 30px; 
+            font-weight: bold;
+            font-family: "Times New Roman", Times, serif, sans-serif;
+            font-size: 20px;
+        }
+
+        .contenido {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .formulario-panel {
+            width: 25%;
+            min-width: 200px;
+            flex-shrink: 0;
+            background-color: #F8F9FA;
+            border: 1px solid rgb(106, 70, 163);
+            padding: 16px;
+            box-sizing: border-box;
+            margin-top: 40px;
+        }
+
+        .formulario-panel h2 {
+            text-align: center;
+            color: SlateBlue;
+            font-size: 18px;
+            margin: 0 0 14px 0;
+            font-family: "Times New Roman", Times, serif, sans-serif;
+            border-bottom: 1px solid rgb(106, 70, 163);
+            padding-bottom: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 10px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 3px;
+            font-family: "Times New Roman", Times, serif, sans-serif;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 6px 8px;
+            border: 1px solid rgb(106, 70, 163);
+            background-color: #fff;
+            font-family: "Times New Roman", Times, serif, sans-serif;
+            font-size: 13px;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: 2px solid SlateBlue;
+            outline-offset: 0;
+        }
+
+        .btn-agregar {
+            display: block;
+            width: 100%;
+            margin-top: 16px;
+            padding: 9px;
+            background-color: SlateBlue;
+            color: #fff;
+            border: none;
+            font-family: "Times New Roman", Times, serif, sans-serif;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            letter-spacing: 1px;
+        }
+
+        .btn-agregar:hover {
+            background-color: #4a3b9c;
+        }
+
+        .btn-limpiar {
+            display: block;
+            width: 100%;
+            margin-top: 8px;
+            padding: 7px;
+            background-color: #b0b0b0;
+            color: #333;
+            border: 1px solid #999;
+            font-family: "Times New Roman", Times, serif, sans-serif;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .btn-limpiar:hover {
+            background-color: #999;
+        }
+
+        .tabla-panel {
+            flex: 1;
+            overflow-x: auto;
+            margin-top: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-family: "Times New Roman", Times, serif, sans-serif;
+        }
+
+        table, th, td {
+            border: 1px solid rgb(106, 70, 163);
+        }
+
+        th, td {
+            text-align: center;
+            padding: 10px 8px;
+            background-color: #F8F9FA;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        th {
+            font-weight: bold;
+            background-color: #ede9f5;
+        }
+
+        .tabla-vacia {
+            text-align: center;
+            color: #888;
+            font-style: italic;
+            padding: 20px !important;
+            background-color: #F8F9FA;
+        }
+
+        footer {
+            background-color: #C0C0C0; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            padding: 20px;
+            font-family: "Times New Roman", Times, serif, sans-serif;
+        }
+    </style>
+</head>
+<body>
+    
+    <header>
+        <h1>CITAS</h1>
+    </header>
+    
+    <nav class="clasenav">
+        <a href="ConsultorioAurencia_ASMM_0867.html">INICIO</a>|
+        <a href="pacientes.html">Pacientes</a>|
+        <a href="empleados.html">Empleados</a>
+    </nav>
+
+    <div class="contenido">
+
+        <!-- FORMULARIO (1/4 izquierdo) -->
+        <div class="formulario-panel">
+            <h2>Nueva Cita</h2>
+
+            <div class="form-group">
+                <label for="inp-id">ID Cita:</label>
+                <input type="number" id="inp-id" placeholder="Ej: 001" required>
+            </div>
+
+            <div class="form-group">
+                <label for="inp-paciente">Paciente:</label>
+                <input type="text" id="inp-paciente" placeholder="Nombre del paciente" required>
+            </div>
+
+            <div class="form-group">
+                <label for="inp-medico">Médico:</label>
+                <input type="text" id="inp-medico" placeholder="Nombre del médico" required>
+            </div>
+
+            <div class="form-group">
+                <label for="inp-fecha">Fecha:</label>
+                <input type="date" id="inp-fecha" required>
+            </div>
+
+            <div class="form-group">
+                <label for="inp-hora">Hora:</label>
+                <input type="time" id="inp-hora" required>
+            </div>
+
+            <div class="form-group">
+                <label for="inp-motivo">Motivo:</label>
+                <input type="text" id="inp-motivo" placeholder="Ej: Revisión general" required>
+            </div>
+
+            <div class="form-group">
+                <label for="inp-estado">Estado:</label>
+                <select id="inp-estado" required>
+                    <option value="">-- Seleccionar --</option>
+                    <option value="Pendiente">Pendiente</option>
+                    <option value="Confirmada">Confirmada</option>
+                    <option value="Cancelada">Cancelada</option>
+                    <option value="Completada">Completada</option>
+                </select>
+            </div>
+
+            <button type="button" class="btn-agregar" onclick="agregarCita()">+ Agregar</button>
+            <button type="button" class="btn-limpiar" onclick="limpiarFormulario()">Limpiar</button>
+        </div>
+
+        <!-- TABLA (3/4 derecho) -->
+        <div class="tabla-panel">
+            <table id="tabla-citas">
+                <thead>
+                    <tr>
+                        <th>ID Cita</th>
+                        <th>Paciente</th>
+                        <th>Médico</th>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Motivo</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody-citas">
+                    <tr id="fila-vacia">
+                        <td colspan="7" class="tabla-vacia">No hay citas registradas.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Martínez Monárrez Alondra Sofía<br>No.Control:24308051280867<br>Programación 4°J</p>
+    </footer>
+
+    <script>
+
+        // ----------------------------------------------------------
+        // FUNCIÓN: agregarCita()
+        // Se ejecuta cuando el usuario presiona el botón "+ Agregar"
+        // Lee los campos del formulario y añade una nueva fila a la tabla
+        // ----------------------------------------------------------
+        function agregarCita() {
+
+            // PASO 1: Leer el valor de cada campo del formulario
+            const id       = document.getElementById('inp-id').value.trim();
+            const paciente = document.getElementById('inp-paciente').value.trim();
+            const medico   = document.getElementById('inp-medico').value.trim();
+            const fecha    = document.getElementById('inp-fecha').value;
+            const hora     = document.getElementById('inp-hora').value;
+            const motivo   = document.getElementById('inp-motivo').value.trim();
+            const estado   = document.getElementById('inp-estado').value;
+
+            // PASO 2: Validar que ID y Paciente no estén vacíos
+            if (!id || !paciente) {
+                alert('Por favor ingresa al menos el ID y el Paciente.');
+                return;
+            }
+
+            // PASO 3: Quitar el mensaje "No hay citas registradas." si existe
+            const filaVacia = document.getElementById('fila-vacia');
+            if (filaVacia) filaVacia.remove();
+
+            // PASO 4: Crear una nueva fila <tr> para la tabla
+            const tbody = document.getElementById('tbody-citas');
+            const fila = document.createElement('tr');
+
+            // PASO 5: Crear una celda <td> por cada dato y agregarla a la fila
+            const campos = [id, paciente, medico, fecha, hora, motivo, estado];
+            campos.forEach(val => {
+                const td = document.createElement('td');
+                td.textContent = val || '—'; // Si está vacío, pone un guión
+                fila.appendChild(td);
+            });
+
+            // PASO 6: Agregar la fila completa al tbody de la tabla
+            tbody.appendChild(fila);
+
+            // PASO 7: Limpiar el formulario
+            limpiarFormulario();
+        }
+
+        // ----------------------------------------------------------
+        // FUNCIÓN: limpiarFormulario()
+        // Deja todos los campos del formulario vacíos
+        // ----------------------------------------------------------
+        function limpiarFormulario() {
+            ['inp-id','inp-paciente','inp-medico','inp-fecha','inp-hora','inp-motivo'].forEach(id => {
+                document.getElementById(id).value = '';
+            });
+            // El select se regresa a la opción por defecto
+            document.getElementById('inp-estado').value = '';
+        }
+
+    </script>
+
+</body>
+</html>
